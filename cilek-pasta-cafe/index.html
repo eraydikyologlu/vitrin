@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çilek Pasta Cafe</title>
+<meta name="description" content="Çilek Pasta Cafe, Güventepe, Yenimahalle. Güventepe, Güventepe Cd. NO:6/B, Yenimahalle">
+<meta name="theme-color" content="#2A1A12">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,0..100&family=Figtree:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --zemin:#2A1A12; --yuzey:#3A261B; --cizgi:#5A3F30;
+  --krem:#F6E7D3; --krem-2:#CDB89F; --kagit:#FFFAF0;
+  --altin:#E3B864; --cilek:#D6304A; --fistik:#BCCFA6; --kakao:#6B5040;
+  --serif:"Fraunces",Georgia,serif; --govde-f:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--zemin);color:var(--krem);font:400 17px/1.55 var(--govde-f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:600;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.kap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--altin);outline-offset:3px}
+
+.ornek{background:var(--altin);color:var(--zemin);font:600 13.5px/1.35 var(--govde-f);text-align:center;padding:9px 16px;margin:0}
+/* üst şerit */
+.ust{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.ust .adres{font:600 14px/1.3 var(--govde-f);color:var(--krem-2)}
+.ust .ara{font:800 15px/1 var(--govde-f);text-decoration:none;background:var(--krem);color:var(--zemin);padding:12px 16px;border-radius:999px;white-space:nowrap}
+
+/* kahraman */
+.kahraman{padding:clamp(40px,8vw,84px) 0 clamp(36px,6vw,64px);text-align:center}
+.kahraman>*{animation:yuksel .8s var(--ease) both}
+.kahraman>*:nth-child(2){animation-delay:.08s}
+.kahraman>*:nth-child(3){animation-delay:.16s}
+.kahraman>*:nth-child(4){animation-delay:.24s}
+@keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
+.kahraman h1{font-size:clamp(52px,12.5vw,136px);line-height:.92;color:var(--altin)}
+.slogan{margin-top:20px;font:600 clamp(18px,3vw,23px)/1.3 var(--govde-f)}
+.rozetler{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.rozet{font:600 14px/1 var(--govde-f);padding:10px 14px;border-radius:999px;background:var(--yuzey)}
+.rozet[data-acik]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--cilek)}
+.rozet[data-acik="1"]::before{background:#6BD08B}
+.eylem{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:800 17px/1 var(--govde-f);text-decoration:none;padding:18px 28px;border-radius:999px;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.ana{background:var(--cilek);color:#fff}
+.btn.cizgili{border:2px solid var(--cizgi);color:var(--krem)}
+
+/* vitrin kemerleri */
+.vitrin{padding-bottom:clamp(48px,8vw,88px)}
+.vitrin h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:6px}
+.vitrin .not{color:var(--krem-2);font-size:15px;margin-bottom:22px}
+.kemerler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kemer{margin:0;aspect-ratio:3/4;border-radius:999px 999px 20px 20px;background:var(--yuzey);border:1px solid var(--cizgi);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.kemer svg{flex:1;min-height:0;width:100%;padding:16% 2% 0}
+.kemer figcaption{font:600 clamp(19px,2.2vw,24px)/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 40;padding:14px 20px 20px;text-align:center}
+
+/* krem blok: pasta kâğıdı gibi dantelli kenar */
+.blok{background:var(--krem);color:var(--zemin);padding:clamp(34px,6vw,60px) clamp(20px,5vw,52px);margin-bottom:28px;
+  -webkit-mask:radial-gradient(12px at 50% 12px,#000 97%,#0000) top left/24px 24px round no-repeat,radial-gradient(12px at 50% 12px,#000 97%,#0000) bottom left/24px 24px round no-repeat,linear-gradient(#000 0 0) 0 12px/100% calc(100% - 24px) no-repeat;
+  mask:radial-gradient(12px at 50% 12px,#000 97%,#0000) top left/24px 24px round no-repeat,radial-gradient(12px at 50% 12px,#000 97%,#0000) bottom left/24px 24px round no-repeat,linear-gradient(#000 0 0) 0 12px/100% calc(100% - 24px) no-repeat}
+.blok h2{font-size:clamp(32px,5vw,50px);line-height:1.02;margin-bottom:8px}
+.blok .alt{color:var(--kakao);margin-bottom:28px;max-width:44ch}
+
+/* atölye: canlı pasta + form */
+.atolye{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px);align-items:start}
+.sahne{background:var(--fistik);border-radius:999px 999px 22px 22px;padding:9% 6% 4%;text-align:center}
+.sahne svg{width:100%;height:auto;display:block}
+.sahne p{font:600 14px/1.3 var(--govde-f);color:#3D4F33;padding:8px 0 10px}
+.pasta *{transition:fill .35s var(--ease)}
+.kat{animation:otur .55s var(--ease) both;animation-delay:calc(var(--i)*90ms);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes otur{from{opacity:0;transform:translateY(-22px) scale(.96)}}
+.alev{animation:titre 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes titre{to{transform:scale(.9,1.1) rotate(3deg)}}
+.meyve,.frambuaz{display:none}
+[data-tat="meyveli"] .meyve,[data-tat="frambuazlı"] .frambuaz{display:block}
+.plaket text{font:600 14px var(--serif);font-variation-settings:"SOFT" 100,"opsz" 20}
+
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend,.etiket{font:800 14px/1 var(--govde-f);margin-bottom:10px;display:block;padding:0}
+.cipler{display:flex;flex-wrap:wrap;gap:8px}
+.cipler label{position:relative}
+.cipler input{position:absolute;opacity:0;inset:0}
+.cipler span{display:block;padding:12px 17px;border-radius:999px;border:1.5px solid #C9B39A;font:600 15px/1 var(--govde-f);cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+.cipler label:hover span{border-color:var(--zemin)}
+.cipler input:checked+span{background:var(--zemin);color:var(--krem);border-color:var(--zemin)}
+.cipler input:focus-visible+span{outline:3px solid var(--cilek);outline-offset:2px}
+.alanlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-bottom:22px}
+.alanlar input{width:100%;font:400 16px/1.2 var(--govde-f);padding:13px 14px;border-radius:12px;border:1.5px solid #C9B39A;background:var(--kagit);color:var(--zemin)}
+.alanlar input:focus-visible{outline:3px solid var(--cilek);outline-offset:1px}
+.mesaj{background:var(--kagit);border-radius:4px 18px 18px 18px;padding:16px 18px;font-size:15.5px;line-height:1.5;margin-bottom:18px;border:1px solid #E5D3BD}
+.mesaj::before{content:"Gidecek mesaj";display:block;font:800 12px/1 var(--govde-f);color:var(--kakao);margin-bottom:8px}
+.atolye .btn{width:100%}
+.kucuk{font-size:14px;color:var(--kakao);margin-top:12px}
+
+/* puan + konum + saatler */
+.ucluk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,40px)}
+@media (max-width:900px){.ucluk{grid-template-columns:minmax(0,1fr);gap:36px}}
+.ucluk h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+.puan{font:600 clamp(72px,10vw,104px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.03em}
+.yildiz{position:relative;display:inline-block;font-size:26px;letter-spacing:3px;line-height:1;color:#D9C6AC;margin:10px 0 6px}
+.yildiz i{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;color:#C98A1B;font-style:normal}
+.ucluk p{color:var(--kakao)}
+.bag{display:inline-block;font:800 15px/1 var(--govde-f);padding:14px 18px;border-radius:999px;border:2px solid var(--zemin);text-decoration:none;margin:14px 8px 0 0;color:var(--zemin)}
+.harita{width:100%;height:210px;border:0;border-radius:18px;margin-top:14px;display:block}
+.saatler{list-style:none;padding:0}
+.saatler li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E5D3BD}
+.saatler li[aria-current]{font-weight:800}
+.saatler li[aria-current] span:first-child::after{content:" · bugün";color:var(--cilek)}
+
+footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
+
+/* telefonda alttaki sabit çubuk */
+.cubuk{display:none}
+@media (max-width:760px){
+  .atolye{grid-template-columns:minmax(0,1fr)}
+  .sahne{max-width:300px;margin:0 auto;width:100%}
+  .kemerler{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-20px;padding-right:20px}
+  .kemer{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  body{padding-bottom:86px}
+  .ust .ara,.eylem .cizgili{display:none}
+  .cubuk{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--zemin);border-top:1px solid var(--cizgi)}
+  .cubuk a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font:800 15px/1 var(--govde-f);text-decoration:none;background:var(--yuzey);color:var(--krem)}
+  .cubuk a.ana{background:var(--cilek);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="ornek">Çilek Pasta Cafe için hazırlanmış örnek tasarım. Henüz yayında değil.</p>
+<div class="kap">
+  <header class="ust">
+    <span class="adres">Güventepe, Güventepe Cd. NO:6/B, Yenimahalle</span>
+    <a class="ara" href="tel:+905050551400">Ara: 0505 055 14 00</a>
+  </header>
+
+  <section class="kahraman">
+    <h1>Çilek Pasta Cafe</h1>
+    <p class="slogan">Güventepe, Yenimahalle</p>
+    <div class="rozetler">
+      <span class="rozet" data-durum></span>
+      <span class="rozet">Google'da 4,1 puan, 574 değerlendirme</span>
+    </div>
+    <div class="eylem">
+      <a class="btn ana" href="#atolye">Pastanı tasarla</a>
+      <a class="btn cizgili" href="https://maps.google.com/?cid=5929953118485935780&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yol tarifi al</a>
+    </div>
+  </section>
+
+  <section class="vitrin" aria-labelledby="vitrin-b">
+    <h2 id="vitrin-b">Vitrinde neler var</h2>
+    <p class="not">Çizimlerin yerine sizin pasta fotoğraflarınız gelecek.</p>
+    <div class="kemerler">
+      <figure class="kemer"><svg class="pasta" data-mini="tasarim" viewBox="0 0 320 350" aria-hidden="true"></svg><figcaption>Tasarım pastalar</figcaption></figure>
+      <figure class="kemer"><svg class="pasta" data-mini="dogum" viewBox="0 0 320 350" aria-hidden="true"></svg><figcaption>Doğum günü</figcaption></figure>
+      <figure class="kemer"><svg viewBox="0 0 320 350" aria-hidden="true">
+        <rect x="52" y="120" width="216" height="196" rx="16" fill="#F6E7D3"/>
+        <rect x="52" y="120" width="216" height="196" rx="16" fill="none" stroke="#E3B864" stroke-width="3"/>
+        <g>
+          <circle cx="102" cy="168" r="24" fill="#7A4A31"/><path d="M86 164q16-12 32 0M86 174q16-12 32 0" stroke="#E3B864" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="136" y="144" width="48" height="48" rx="12" fill="#3B2116"/><circle cx="160" cy="168" r="6" fill="#E3B864"/>
+          <circle cx="218" cy="168" r="24" fill="#B36B1E"/><path d="M204 168h28" stroke="#FFFAF0" stroke-width="3" stroke-linecap="round"/>
+          <rect x="78" y="204" width="48" height="48" rx="12" fill="#C9264A"/><path d="M90 220l24 16M90 236l24-16" stroke="#FFFAF0" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="160" cy="228" r="24" fill="#FFFAF0" stroke="#E5D3BD" stroke-width="2"/><circle cx="160" cy="228" r="7" fill="#7A4A31"/>
+          <rect x="194" y="204" width="48" height="48" rx="12" fill="#7A4A31"/><path d="M204 214l28 28" stroke="#E3B864" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="102" cy="282" r="20" fill="#3B2116"/><circle cx="102" cy="282" r="5" fill="#C9264A"/>
+          <rect x="138" y="262" width="44" height="40" rx="12" fill="#B36B1E"/>
+          <circle cx="218" cy="282" r="20" fill="#7A4A31"/><path d="M206 278q12-10 24 0" stroke="#FFFAF0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg><figcaption>Çikolata</figcaption></figure>
+      <figure class="kemer"><svg viewBox="0 0 320 350" aria-hidden="true">
+        <ellipse cx="160" cy="318" rx="118" ry="9" fill="#E3B864"/>
+        <g transform="rotate(-3 160 270)"><rect x="92" y="246" width="136" height="30" rx="15" fill="#F2A7B8"/><rect x="100" y="274" width="120" height="10" fill="#FFFAF0"/><rect x="92" y="282" width="136" height="30" rx="15" fill="#F2A7B8"/></g>
+        <g transform="rotate(4 160 200)"><rect x="98" y="176" width="124" height="28" rx="14" fill="#BCCFA6"/><rect x="106" y="202" width="108" height="10" fill="#7A4A31"/><rect x="98" y="210" width="124" height="28" rx="14" fill="#BCCFA6"/></g>
+        <g transform="rotate(-5 160 136)"><rect x="106" y="112" width="108" height="26" rx="13" fill="#F1DFC6"/><rect x="114" y="136" width="92" height="9" fill="#C9264A"/><rect x="106" y="143" width="108" height="26" rx="13" fill="#F1DFC6"/></g>
+      </svg><figcaption>Günün tatlıları</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="blok" id="atolye" aria-labelledby="siparis-b">
+    <h2 id="siparis-b">Pastanızı burada tasarlayın</h2>
+    <p class="alt">Seçtikçe pasta şekillenir, sipariş mesajınız kendiliğinden yazılır.</p>
+    <div class="atolye">
+      <div class="sahne">
+        <svg class="pasta" data-pasta viewBox="0 0 320 350" role="img" aria-label="Seçimlerinize göre değişen pasta çizimi"></svg>
+        <p data-ozet>Seçim yapın, pasta değişsin</p>
+      </div>
+      <form data-siparis onsubmit="return false">
+        <fieldset><legend>Kaç kişilik?</legend><div class="cipler">
+          <label><input type="radio" name="kisi" value="6-8"><span>6-8</span></label>
+          <label><input type="radio" name="kisi" value="10-12"><span>10-12</span></label>
+          <label><input type="radio" name="kisi" value="15-20"><span>15-20</span></label>
+          <label><input type="radio" name="kisi" value="25 ve üstü"><span>25+</span></label>
+        </div></fieldset>
+        <fieldset><legend>Hangi tat?</legend><div class="cipler">
+          <label><input type="radio" name="tat" value="çikolatalı"><span>Çikolatalı</span></label>
+          <label><input type="radio" name="tat" value="meyveli"><span>Meyveli</span></label>
+          <label><input type="radio" name="tat" value="frambuazlı"><span>Frambuazlı</span></label>
+          <label><input type="radio" name="tat" value="karamelli"><span>Karamelli</span></label>
+          <label><input type="radio" name="tat" value="sizin önereceğiniz tatta"><span>Siz önerin</span></label>
+        </div></fieldset>
+        <div class="alanlar">
+          <label><span class="etiket">Üstüne ne yazalım?</span><input name="yazi" placeholder="İyi ki doğdun Ece" maxlength="28"></label>
+          <label><span class="etiket">Ne zaman?</span><input type="date" name="tarih"></label>
+          <label><span class="etiket">Adınız</span><input name="isim" autocomplete="given-name" maxlength="40"></label>
+        </div>
+        <div class="mesaj" data-mesaj aria-live="polite"></div>
+        <a class="btn ana" data-gonder href="#">WhatsApp'tan gönder</a>
+        <p class="kucuk"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="blok ucluk">
+    <div>
+      <h2>Misafirlerimiz ne diyor</h2>
+      <div class="puan">4,1</div>
+      <div class="yildiz" aria-hidden="true">★★★★★<i style="width:82%">★★★★★</i></div>
+      <p>Google'da 574 değerlendirme</p>
+      <a class="bag" href="https://maps.google.com/?cid=5929953118485935780&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yorumları Google'da oku</a>
+    </div>
+    <div>
+      <h2>Nerede</h2>
+      <p>Güventepe, Güventepe Cd. NO:6/B, 06210 Yenimahalle/Ankara</p>
+      <iframe class="harita" title="Çilek Pasta Cafe haritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=39.9775838,32.804144&z=16&output=embed"></iframe>
+      <a class="bag" href="https://maps.google.com/?cid=5929953118485935780&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yol tarifi al</a>
+    </div>
+    <div>
+      <h2>Çalışma saatleri</h2>
+      <ul class="saatler" data-bugun><li data-gun="0"><span>Pazartesi</span><span>07:00–00:00</span></li>
+<li data-gun="1"><span>Salı</span><span>07:00–00:00</span></li>
+<li data-gun="2"><span>Çarşamba</span><span>07:00–00:00</span></li>
+<li data-gun="3"><span>Perşembe</span><span>07:00–00:00</span></li>
+<li data-gun="4"><span>Cuma</span><span>07:00–00:00</span></li>
+<li data-gun="5"><span>Cumartesi</span><span>07:00–00:00</span></li>
+<li data-gun="6"><span>Pazar</span><span>07:00–00:00</span></li></ul>
+      <a class="bag" href="tel:+905050551400">0505 055 14 00</a>
+    </div>
+  </section>
+
+  <footer>Bu sayfa Çilek Pasta Cafe için hazırlanmış bir örnektir. Fotoğraf ve fiyatlarınızı ekleyip yayına alıyoruz.</footer>
+</div>
+
+<nav class="cubuk" aria-label="Hızlı işlemler">
+  <a href="tel:+905050551400">Ara</a>
+  <a href="https://maps.google.com/?cid=5929953118485935780&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yol tarifi</a>
+  <a class="ana" href="#atolye">Pasta sipariş et</a>
+</nav>
+
+<script>window.VERI={"ad": "Çilek Pasta Cafe", "saatler": [["07:00", "00:00"], ["07:00", "00:00"], ["07:00", "00:00"], ["07:00", "00:00"], ["07:00", "00:00"], ["07:00", "00:00"], ["07:00", "00:00"]], "wa": "905050551400", "tel": "+905050551400"};</script>
+<script>// Ortak davranış: "şu an açık mı" rozeti ve sipariş mesajı.
+// VERI (sayfaya gömülü): { ad, saatler: [[acilis, kapanis] | null] (Pzt..Paz), wa, tel }
+(function () {
+  const V = window.VERI;
+  const gunAdi = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+  const simdi = new Date();
+  const gun = (simdi.getDay() + 6) % 7; // Pzt = 0
+  const dk = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  const anDk = simdi.getHours() * 60 + simdi.getMinutes();
+
+  const saatVar = V.saatler.some(Boolean);
+  document.querySelectorAll("[data-durum]").forEach((el) => {
+    if (!saatVar) { el.remove(); return; }
+    const bugun = V.saatler[gun], dun = V.saatler[(gun + 6) % 7];
+    const gece = (s) => s && dk(s[1]) <= dk(s[0]); // kapanış gece yarısından sonra (07:00–00:30)
+    const acik = (k) => { el.textContent = k === "23:59" ? "Şu an açık, 24 saat" : `Şu an açık, kapanış ${k}`; el.dataset.acik = "1"; };
+    if (gece(dun) && anDk < dk(dun[1])) { acik(dun[1]); return; } // dünden sarkan vardiya
+    if (!bugun) { el.textContent = "Bugün kapalı"; el.dataset.acik = "0"; return; }
+    const [a, k] = bugun;
+    // Saat sonrası ek (22:00'ye / 07:00'de) saate göre değişir; ek gerektirmeyen kalıp kullanılır.
+    if (anDk >= dk(a) && (gece(bugun) || anDk < dk(k))) acik(k);
+    else if (anDk < dk(a)) { el.textContent = `Şu an kapalı, açılış ${a}`; el.dataset.acik = "0"; }
+    else {
+      const yarin = V.saatler[(gun + 1) % 7];
+      el.textContent = yarin ? `Kapalı, yarın açılış ${yarin[0]}` : "Şu an kapalı";
+      el.dataset.acik = "0";
+    }
+  });
+  document.querySelectorAll("[data-bugun]").forEach((el) => {
+    el.querySelectorAll("[data-gun]").forEach((satir) => {
+      if (Number(satir.dataset.gun) === gun) satir.setAttribute("aria-current", "date");
+    });
+  });
+
+  // Sipariş formu: seçimlerden mesaj kur, WhatsApp ya da telefonla gönder.
+  const form = document.querySelector("[data-siparis]");
+  if (!form) return;
+  const onizleme = form.querySelector("[data-mesaj]");
+  const gonder = form.querySelector("[data-gonder]");
+  const tarih = form.querySelector('input[type="date"]');
+  if (tarih) {
+    const t = new Date(); t.setDate(t.getDate() + 2);
+    tarih.min = t.toISOString().slice(0, 10);
+  }
+  const tarihYaz = (v) => v ? new Date(v + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) : "";
+
+  function mesaj() {
+    const f = new FormData(form);
+    const kisi = f.get("kisi"), tat = f.get("tat"), yazi = (f.get("yazi") || "").trim(), isim = (f.get("isim") || "").trim();
+    let m = `Merhaba ${V.ad},`;
+    const parca = [];
+    if (f.get("tarih")) parca.push(`${tarihYaz(f.get("tarih"))} için`);
+    if (kisi) parca.push(`${kisi} kişilik`);
+    if (tat) parca.push(`${tat.toLocaleLowerCase("tr-TR")}`);
+    m += ` ${parca.length ? parca.join(" ") + " bir pasta" : "bir pasta"} sipariş etmek istiyorum.`;
+    if (yazi) m += ` Üstüne yazılacak: "${yazi}".`;
+    if (isim) m += ` Adım ${isim}.`;
+    return m;
+  }
+  function guncelle() {
+    const m = mesaj();
+    onizleme.textContent = m;
+    if (V.wa) gonder.href = `https://wa.me/${V.wa}?text=${encodeURIComponent(m)}`;
+    else gonder.href = `tel:${V.tel}`;
+  }
+  form.addEventListener("input", guncelle);
+  form.addEventListener("change", guncelle);
+  guncelle();
+})();
+</script>
+<script>
+// Canlı pasta: seçimlere göre kat sayısı, renk ve üstündeki yazı değişir.
+(function () {
+  const DAMLA = [6, 18, 8, 26, 10, 16, 6, 22, 12, 20];
+  const SADE = { govde: "#F1DFC6", krema: "#E3B864", ara: "#FFFAF0", sus: "#FFFAF0" };
+  const RENK = {
+    "": SADE, "sizin önereceğiniz tatta": SADE,
+    "çikolatalı": { govde: "#7A4A31", krema: "#3B2116", ara: "#F1DFC6", sus: "#E3B864" },
+    "meyveli": { govde: "#F7E6C8", krema: "#FFFAF0", ara: "#D6304A", sus: "#D6304A" },
+    "frambuazlı": { govde: "#F6C3CF", krema: "#C9264A", ara: "#FFF6E8", sus: "#FFF6E8" },
+    "karamelli": { govde: "#EFCB94", krema: "#B36B1E", ara: "#FFF6E8", sus: "#6B3F2A" },
+  };
+  const DUZEN = {
+    "": [[178, 62], [118, 54]], "6-8": [[150, 70]], "10-12": [[178, 62], [118, 54]],
+    "15-20": [[212, 64], [150, 56]], "25 ve üstü": [[214, 58], [160, 52], [108, 46]],
+  };
+  const CX = 160, TABAN = 296;
+  const r = (n) => Math.round(n * 10) / 10;
+
+  function kat(x, y, w, h) {
+    const n = Math.max(4, Math.round(w / 22)), s = w / n, olcek = h / 66;
+    let d = `M${r(x)},${y + 12} Q${r(x)},${y} ${r(x + 12)},${y} H${r(x + w - 12)} Q${r(x + w)},${y} ${r(x + w)},${y + 12}`;
+    for (let k = 0; k < n; k++) d += ` V${r(y + 10 + DAMLA[k % DAMLA.length] * olcek)} a${r(s / 2)},${r(s / 2)} 0 0 1 ${r(-s)},0`;
+    d += ` V${y + 12} Z`;
+    let inci = "";
+    for (let px = x + 12; px <= x + w - 10; px += 15) inci += `<circle cx="${r(px)}" cy="${y + h - 6}" r="3.2" fill="var(--sus)"/>`;
+    return `<rect x="${r(x)}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--govde)"/>` +
+      `<rect x="${r(x)}" y="${r(y + h * 0.64)}" width="${w}" height="4" fill="var(--ara)"/>` +
+      `<path d="${d}" fill="var(--krema)"/>${inci}`;
+  }
+
+  function ciz(svg, duzen, mum) {
+    let h = `<g fill="var(--stand)"><ellipse cx="${CX}" cy="${TABAN + 3}" rx="130" ry="9"/><path d="M148,${TABAN + 5}h24l7,32h-38z"/><ellipse cx="${CX}" cy="${TABAN + 40}" rx="48" ry="7"/></g>`;
+    let y = TABAN;
+    duzen.forEach(([w, hh], i) => { y -= hh; h += `<g class="kat" style="--i:${i}">${kat(CX - w / 2, y, w, hh)}</g>`; });
+    const ustW = duzen[duzen.length - 1][0];
+    const mumlar = mum === 3 ? [-ustW * 0.26, 0, ustW * 0.26] : [0];
+    h += `<g class="kat" style="--i:${duzen.length}">`;
+    for (const dx of mumlar) {
+      const mx = CX + dx;
+      h += `<rect x="${r(mx - 3.5)}" y="${y - 30}" width="7" height="30" rx="2" fill="#FFFAF0"/>` +
+        `<path d="M${r(mx - 3.5)},${y - 22}l7,-5M${r(mx - 3.5)},${y - 12}l7,-5" stroke="#D6304A" stroke-width="2.5"/>` +
+        `<path class="alev" d="M${r(mx)},${y - 50}C${r(mx + 7)},${y - 42} ${r(mx + 7)},${y - 35} ${r(mx)},${y - 32}C${r(mx - 7)},${y - 35} ${r(mx - 7)},${y - 42} ${r(mx)},${y - 50}Z" fill="#FFB52E"/>`;
+    }
+    const a = ustW * 0.3, b = ustW * 0.16;
+    h += `<g class="meyve"><circle cx="${r(CX - a)}" cy="${y - 5}" r="9" fill="#D6304A"/><circle cx="${r(CX + a)}" cy="${y - 5}" r="9" fill="#D6304A"/>` +
+      `<ellipse cx="${r(CX - a)}" cy="${y - 13}" rx="5" ry="2.5" fill="#5E8C4A"/><ellipse cx="${r(CX + a)}" cy="${y - 13}" rx="5" ry="2.5" fill="#5E8C4A"/>` +
+      `<circle cx="${r(CX - b)}" cy="${y - 3}" r="5.5" fill="#3D3A6B"/><circle cx="${r(CX + b)}" cy="${y - 3}" r="5.5" fill="#3D3A6B"/></g>`;
+    h += `<g class="frambuaz" fill="#A81E3F">` + [-a, -b, b, a].map((dx) => `<circle cx="${r(CX + dx)}" cy="${y - 4}" r="6.5"/><circle cx="${r(CX + dx - 2)}" cy="${y - 6}" r="1.6" fill="#F6C3CF"/>`).join("") + `</g>`;
+    h += `</g><g class="plaket"></g>`;
+    svg.innerHTML = h;
+    svg._alt = { w: duzen[0][0], y: TABAN - duzen[0][1], h: duzen[0][1] };
+  }
+
+  function boya(svg, tat, stand) {
+    const c = RENK[tat] || SADE;
+    for (const k in c) svg.style.setProperty("--" + k, c[k]);
+    svg.style.setProperty("--stand", stand);
+    svg.dataset.tat = tat;
+  }
+
+  function plaket(svg, yazi) {
+    const g = svg.querySelector(".plaket"), t = svg._alt;
+    if (!yazi) { g.innerHTML = ""; return; }
+    const fs = Math.min(15, Math.max(8.5, (t.w - 40) / (yazi.length * 0.56)));
+    const w = Math.min(t.w - 16, yazi.length * fs * 0.56 + 26), cy = t.y + t.h * 0.6;
+    const guvenli = yazi.replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+    g.innerHTML = `<rect x="${r(CX - w / 2)}" y="${r(cy - 12)}" width="${r(w)}" height="24" rx="12" fill="#FFFAF0"/>` +
+      `<text x="${CX}" y="${r(cy + fs * 0.35)}" text-anchor="middle" fill="#2A1A12" style="font-size:${r(fs)}px">${guvenli}</text>`;
+  }
+
+  // Vitrindeki küçük çizimler
+  document.querySelectorAll("[data-mini]").forEach((svg) => {
+    if (svg.dataset.mini === "tasarim") { ciz(svg, DUZEN["25 ve üstü"], 1); boya(svg, "frambuazlı", "#E3B864"); }
+    else { ciz(svg, [[190, 84]], 3); boya(svg, "meyveli", "#E3B864"); plaket(svg, "İyi ki doğdun"); }
+  });
+
+  // Atölyedeki canlı pasta
+  const svg = document.querySelector("[data-pasta]"), form = document.querySelector("[data-siparis]");
+  const ozet = document.querySelector("[data-ozet]");
+  let sonKisi = null;
+  function guncelle() {
+    const f = new FormData(form), kisi = f.get("kisi") || "", tat = f.get("tat") || "";
+    if (kisi !== sonKisi) { ciz(svg, DUZEN[kisi], 1); sonKisi = kisi; }
+    boya(svg, tat, "#2A1A12");
+    plaket(svg, (f.get("yazi") || "").trim());
+    const parca = [kisi && `${kisi} kişilik`, tat && tat !== "sizin önereceğiniz tatta" && tat].filter(Boolean);
+    ozet.textContent = parca.length ? `${parca.join(", ")} pasta` : "Seçim yapın, pasta değişsin";
+  }
+  form.addEventListener("input", guncelle);
+  form.addEventListener("change", guncelle);
+  guncelle();
+})();
+</script>
+</body>
+</html>
