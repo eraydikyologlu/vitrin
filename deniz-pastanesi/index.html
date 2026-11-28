@@ -6,6 +6,9 @@
 <title>Deniz Pastanesi</title>
 <meta name="description" content="Deniz Pastanesi, İstasyon, Etimesgut. İstasyon, Tüzün Sk. No:27, Etimesgut">
 <meta name="theme-color" content="#131B33">
+<meta property="og:title" content="Deniz Pastanesi">
+<meta property="og:description" content="İstasyon, Etimesgut. Pastanızı sayfada tasarlayın, sipariş mesajı hazır gelsin.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=1200&amp;h=630">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,38 +31,68 @@ h1,h2{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;fon
 :focus-visible{outline:3px solid var(--altin);outline-offset:3px}
 
 .ornek{background:var(--altin);color:var(--zemin);font:600 13.5px/1.35 var(--govde-f);text-align:center;padding:9px 16px;margin:0}
-/* üst şerit */
-.ust{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.ust .adres{font:600 14px/1.3 var(--govde-f);color:var(--krem-2)}
+/* açılış: tam ekran fotoğraf, üstünde menü */
+.acilis{position:relative;isolation:isolate;overflow:hidden;min-height:min(92svh,880px);display:flex;flex-direction:column;background:var(--yuzey)}
+.acilis>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.acilis::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--zemin) 66%,transparent) 0,transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--zemin) 78%,transparent) 0,color-mix(in srgb,var(--zemin) 22%,transparent) 32%,color-mix(in srgb,var(--zemin) 90%,transparent) 80%,var(--zemin) 100%)}
+.acilis>.kap{width:100%}
+.acilis>.kap:last-child{margin-top:auto}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:20px;padding-bottom:20px}
+.marka{font:600 clamp(20px,2.3vw,26px)/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 40;text-decoration:none;color:var(--krem)}
+.ust nav{display:flex;gap:clamp(14px,2.4vw,30px)}
+.ust nav a{font:600 15px/1 var(--govde-f);text-decoration:none;padding:9px 0;border-bottom:2px solid transparent;transition:border-color .15s var(--ease)}
+.ust nav a:hover{border-color:var(--altin)}
 .ust .ara{font:800 15px/1 var(--govde-f);text-decoration:none;background:var(--krem);color:var(--zemin);padding:12px 16px;border-radius:999px;white-space:nowrap}
 
-/* kahraman */
-.kahraman{padding:clamp(40px,8vw,84px) 0 clamp(36px,6vw,64px);text-align:center}
+.kahraman{max-width:860px;padding:clamp(48px,9vw,96px) 0 clamp(30px,5vw,56px)}
 .kahraman>*{animation:yuksel .8s var(--ease) both}
 .kahraman>*:nth-child(2){animation-delay:.08s}
 .kahraman>*:nth-child(3){animation-delay:.16s}
 .kahraman>*:nth-child(4){animation-delay:.24s}
 @keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
-.kahraman h1{font-size:clamp(52px,12.5vw,136px);line-height:.92;color:var(--altin)}
-.slogan{margin-top:20px;font:600 clamp(18px,3vw,23px)/1.3 var(--govde-f)}
-.rozetler{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.rozet{font:600 14px/1 var(--govde-f);padding:10px 14px;border-radius:999px;background:var(--yuzey)}
+.kahraman h1{font-size:clamp(50px,10.5vw,128px);line-height:.92;color:var(--altin)}
+.slogan{margin-top:18px;font:600 clamp(18px,3vw,23px)/1.3 var(--govde-f)}
+.rozetler{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.rozet{font:600 14px/1 var(--govde-f);padding:10px 14px;border-radius:999px;background:color-mix(in srgb,var(--zemin) 82%,transparent);border:1px solid var(--cizgi)}
 .rozet[data-acik]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--cilek)}
 .rozet[data-acik="1"]::before{background:#6BD08B}
-.eylem{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.eylem{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:800 17px/1 var(--govde-f);text-decoration:none;padding:18px 28px;border-radius:999px;transition:transform .15s var(--ease)}
 .btn:active{transform:scale(.97)}
 .btn.ana{background:var(--cilek);color:#fff}
-.btn.cizgili{border:2px solid var(--cizgi);color:var(--krem)}
+.btn.cizgili{border:2px solid var(--krem);color:var(--krem)}
 
-/* vitrin kemerleri */
-.vitrin{padding-bottom:clamp(48px,8vw,88px)}
-.vitrin h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:6px}
-.vitrin .not{color:var(--krem-2);font-size:15px;margin-bottom:22px}
+/* vitrin: kemerli fotoğraflar */
+.bolum{padding:clamp(44px,7vw,84px) 0}
+.bolum>h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:8px}
+.sizden{display:inline-block;font:600 14px/1.4 var(--govde-f);color:var(--krem-2);border:1.5px dashed var(--cizgi);border-radius:12px;padding:9px 13px;margin-bottom:24px}
+.blok .sizden{color:var(--kakao);border-color:#C9B39A}
 .kemerler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.kemer{margin:0;aspect-ratio:3/4;border-radius:999px 999px 20px 20px;background:var(--yuzey);border:1px solid var(--cizgi);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.kemer svg{flex:1;min-height:0;width:100%;padding:16% 2% 0}
-.kemer figcaption{font:600 clamp(19px,2.2vw,24px)/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 40;padding:14px 20px 20px;text-align:center}
+.kemer{margin:0;aspect-ratio:3/4.1;border-radius:999px 999px 20px 20px;background:var(--yuzey);border:1px solid var(--cizgi);display:flex;flex-direction:column;overflow:hidden}
+.kemer img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.kemer figcaption{font:600 clamp(18px,2.1vw,23px)/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 40;padding:14px 12px 18px;text-align:center}
+
+/* fiyat listesi */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,64px)}
+.menu h3{font:600 clamp(21px,2.6vw,26px)/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 40;margin-bottom:6px}
+.liste{list-style:none;padding:0}
+.liste li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.liste i{flex:1;border-bottom:2px dotted #C9B39A;transform:translateY(-4px)}
+.liste b{font-weight:800;white-space:nowrap}
+
+/* hakkımızda */
+.hakkinda{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.hakkinda img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--yuzey);border-radius:20px 20px 999px 999px;display:block}
+.hakkinda h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:14px}
+.hakkinda p{max-width:46ch;margin-bottom:16px}
+.hakkinda .kunye{font-weight:800;color:var(--altin)}
+.hakkinda .btn{margin:6px 10px 0 0}
+
+/* galeri */
+.galeri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,17vw,200px);gap:10px}
+.galeri img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;background:var(--yuzey)}
+.galeri img:nth-child(1){grid-column:span 2;grid-row:span 2}
+.galeri img:nth-child(4),.galeri img:nth-child(6){grid-column:span 2}
 
 /* krem blok: pasta kâğıdı gibi dantelli kenar */
 .blok{background:var(--krem);color:var(--zemin);padding:clamp(34px,6vw,60px) clamp(20px,5vw,52px);margin-bottom:28px;
@@ -121,11 +154,18 @@ footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
 @media (max-width:760px){
   .atolye{grid-template-columns:minmax(0,1fr)}
   .sahne{max-width:300px;margin:0 auto;width:100%}
-  .kemerler{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-20px;padding-right:20px}
+  .kemerler{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-20px;padding-right:20px}
+  .ust nav{display:none}
+  .menu,.hakkinda{grid-template-columns:minmax(0,1fr)}
+  .hakkinda img{aspect-ratio:4/3;border-radius:20px}
+  .galeri{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}
+  .galeri img:nth-child(4),.galeri img:nth-child(6){grid-column:auto}
   .kemer{scroll-snap-align:start}
 }
 @media (max-width:640px){
   body{padding-bottom:86px}
+  .acilis{min-height:calc(100svh - 150px)}
+  .kahraman{padding-top:40px;padding-bottom:26px}
   .ust .ara,.eylem .cizgili{display:none}
   .cubuk{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0 0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--zemin);border-top:1px solid var(--cizgi)}
   .cubuk a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font:800 15px/1 var(--govde-f);text-decoration:none;background:var(--yuzey);color:var(--krem)}
@@ -137,52 +177,73 @@ footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
 </head>
 <body>
 <p class="ornek">Deniz Pastanesi için hazırlanmış örnek tasarım. Henüz yayında değil.</p>
-<div class="kap">
-  <header class="ust">
-    <span class="adres">İstasyon, Tüzün Sk. No:27, Etimesgut</span>
+<header class="acilis">
+  <img src="https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=1600" srcset="https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=800 800w, https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=1200 1200w, https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w, https://images.unsplash.com/photo-1577998474517-7eeeed4e448a?auto=format&amp;fit=crop&amp;q=70&amp;w=2200 2200w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="kap ust">
+    <a class="marka" href="#">Deniz Pastanesi</a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#vitrin">Vitrin</a>
+      <a href="#menu">Fiyatlar</a>
+      <a href="#atolye">Sipariş</a>
+      <a href="#hakkinda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
     <a class="ara" href="tel:+905064807275">Ara: 0506 480 72 75</a>
-  </header>
-
-  <section class="kahraman">
-    <h1>Deniz Pastanesi</h1>
-    <p class="slogan">İstasyon, Etimesgut</p>
-    <div class="rozetler">
-      <span class="rozet" data-durum></span>
-      <span class="rozet">Google'da 4,4 puan, 105 değerlendirme</span>
+  </div>
+  <div class="kap">
+    <div class="kahraman">
+      <h1>Deniz Pastanesi</h1>
+      <p class="slogan">İstasyon, Etimesgut</p>
+      <div class="rozetler">
+        <span class="rozet" data-durum></span>
+        <span class="rozet">Google'da 4,4 puan, 105 değerlendirme</span>
+      </div>
+      <div class="eylem">
+        <a class="btn ana" href="#atolye">Pastanı tasarla</a>
+        <a class="btn cizgili" href="https://maps.google.com/?cid=15653060474692967903&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yol tarifi al</a>
+      </div>
     </div>
-    <div class="eylem">
-      <a class="btn ana" href="#atolye">Pastanı tasarla</a>
-      <a class="btn cizgili" href="https://maps.google.com/?cid=15653060474692967903&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">Yol tarifi al</a>
+  </div>
+</header>
+
+<div class="kap">
+  <section class="bolum" id="vitrin" aria-labelledby="vitrin-b">
+    <h2 id="vitrin-b">Vitrinde neler var</h2>
+    <p class="sizden">Fotoğraflar temsilidir. Yerlerine sizin pastalarınız gelecek.</p>
+    <div class="kemerler">
+      <figure class="kemer"><img loading="lazy" src="https://images.unsplash.com/photo-1545696563-af8f6ec2295a?auto=format&amp;fit=crop&amp;q=70&amp;w=600&amp;h=700" alt=""><figcaption>Doğum günü</figcaption></figure>
+      <figure class="kemer"><img loading="lazy" src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&amp;fit=crop&amp;q=70&amp;w=600&amp;h=700" alt=""><figcaption>Özel tasarım</figcaption></figure>
+      <figure class="kemer"><img loading="lazy" src="https://images.unsplash.com/photo-1623428454614-abaf00244e52?auto=format&amp;fit=crop&amp;q=70&amp;w=600&amp;h=700" alt=""><figcaption>Nişan ve düğün</figcaption></figure>
+      <figure class="kemer"><img loading="lazy" src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&amp;fit=crop&amp;q=70&amp;w=600&amp;h=700" alt=""><figcaption>Çikolata</figcaption></figure>
     </div>
   </section>
 
-  <section class="vitrin" aria-labelledby="vitrin-b">
-    <h2 id="vitrin-b">Vitrinde neler var</h2>
-    <p class="not">Çizimlerin yerine sizin pasta fotoğraflarınız gelecek.</p>
-    <div class="kemerler">
-      <figure class="kemer"><svg class="pasta" data-mini="tasarim" viewBox="0 0 320 350" aria-hidden="true"></svg><figcaption>Tasarım pastalar</figcaption></figure>
-      <figure class="kemer"><svg class="pasta" data-mini="dogum" viewBox="0 0 320 350" aria-hidden="true"></svg><figcaption>Doğum günü</figcaption></figure>
-      <figure class="kemer"><svg viewBox="0 0 320 350" aria-hidden="true">
-        <rect x="52" y="120" width="216" height="196" rx="16" fill="#F6E7D3"/>
-        <rect x="52" y="120" width="216" height="196" rx="16" fill="none" stroke="#E3B864" stroke-width="3"/>
-        <g>
-          <circle cx="102" cy="168" r="24" fill="#7A4A31"/><path d="M86 164q16-12 32 0M86 174q16-12 32 0" stroke="#E3B864" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <rect x="136" y="144" width="48" height="48" rx="12" fill="#3B2116"/><circle cx="160" cy="168" r="6" fill="#E3B864"/>
-          <circle cx="218" cy="168" r="24" fill="#B36B1E"/><path d="M204 168h28" stroke="#FFFAF0" stroke-width="3" stroke-linecap="round"/>
-          <rect x="78" y="204" width="48" height="48" rx="12" fill="#C9264A"/><path d="M90 220l24 16M90 236l24-16" stroke="#FFFAF0" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="160" cy="228" r="24" fill="#FFFAF0" stroke="#E5D3BD" stroke-width="2"/><circle cx="160" cy="228" r="7" fill="#7A4A31"/>
-          <rect x="194" y="204" width="48" height="48" rx="12" fill="#7A4A31"/><path d="M204 214l28 28" stroke="#E3B864" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="102" cy="282" r="20" fill="#3B2116"/><circle cx="102" cy="282" r="5" fill="#C9264A"/>
-          <rect x="138" y="262" width="44" height="40" rx="12" fill="#B36B1E"/>
-          <circle cx="218" cy="282" r="20" fill="#7A4A31"/><path d="M206 278q12-10 24 0" stroke="#FFFAF0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </g>
-      </svg><figcaption>Çikolata</figcaption></figure>
-      <figure class="kemer"><svg viewBox="0 0 320 350" aria-hidden="true">
-        <ellipse cx="160" cy="318" rx="118" ry="9" fill="#E3B864"/>
-        <g transform="rotate(-3 160 270)"><rect x="92" y="246" width="136" height="30" rx="15" fill="#F2A7B8"/><rect x="100" y="274" width="120" height="10" fill="#FFFAF0"/><rect x="92" y="282" width="136" height="30" rx="15" fill="#F2A7B8"/></g>
-        <g transform="rotate(4 160 200)"><rect x="98" y="176" width="124" height="28" rx="14" fill="#BCCFA6"/><rect x="106" y="202" width="108" height="10" fill="#7A4A31"/><rect x="98" y="210" width="124" height="28" rx="14" fill="#BCCFA6"/></g>
-        <g transform="rotate(-5 160 136)"><rect x="106" y="112" width="108" height="26" rx="13" fill="#F1DFC6"/><rect x="114" y="136" width="92" height="9" fill="#C9264A"/><rect x="106" y="143" width="108" height="26" rx="13" fill="#F1DFC6"/></g>
-      </svg><figcaption>Günün tatlıları</figcaption></figure>
+  <section class="blok" id="menu" aria-labelledby="menu-b">
+    <h2 id="menu-b">Fiyat listesi</h2>
+    <p class="sizden">Örnek liste. Kendi ürünlerinizi ve fiyatlarınızı yazacağız.</p>
+    <div class="menu">
+      <div><h3>Yaş pastalar</h3><ul class="liste">
+        <li><span>Çikolatalı</span><i></i><b>₺ —</b></li>
+        <li><span>Meyveli</span><i></i><b>₺ —</b></li>
+        <li><span>Frambuazlı</span><i></i><b>₺ —</b></li>
+        <li><span>Karamelli</span><i></i><b>₺ —</b></li>
+      </ul></div>
+      <div><h3>Özel gün pastaları</h3><ul class="liste">
+        <li><span>Doğum günü pastası</span><i></i><b>₺ —</b></li>
+        <li><span>Nişan pastası</span><i></i><b>₺ —</b></li>
+        <li><span>Düğün pastası</span><i></i><b>₺ —</b></li>
+        <li><span>Bebek pastası</span><i></i><b>₺ —</b></li>
+      </ul></div>
+      <div><h3>Kuru pasta ve kurabiye</h3><ul class="liste">
+        <li><span>Tuzlu kuru pasta</span><i></i><b>₺ —</b></li>
+        <li><span>Tatlı kuru pasta</span><i></i><b>₺ —</b></li>
+        <li><span>Un kurabiyesi</span><i></i><b>₺ —</b></li>
+      </ul></div>
+      <div><h3>Tatlı ve çikolata</h3><ul class="liste">
+        <li><span>Ekler</span><i></i><b>₺ —</b></li>
+        <li><span>Profiterol</span><i></i><b>₺ —</b></li>
+        <li><span>El yapımı çikolata</span><i></i><b>₺ —</b></li>
+      </ul></div>
     </div>
   </section>
 
@@ -220,7 +281,35 @@ footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
     </div>
   </section>
 
-  <section class="blok ucluk">
+  <section class="bolum hakkinda" id="hakkinda" aria-labelledby="hak-b">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1786114352364-b354a97bfbce?auto=format&amp;fit=crop&amp;q=70&amp;w=900&amp;h=1100" alt="">
+    <div>
+      <h2 id="hak-b">Hakkımızda</h2>
+      <p class="kunye">Deniz Pastanesi · İstasyon, Etimesgut</p>
+      <p>Google'da 105 kişi değerlendirdi, ortalama 4,4 puan verdi.</p>
+      <p class="sizden">Buraya sizin hikâyeniz gelecek: kaç yıldır açıksınız, en çok hangi pastanız soruluyor, siparişi kaç gün önceden alıyorsunuz. Üç cümle yeter, biz yazarız.</p>
+      <div>
+        <a class="btn ana" href="https://wa.me/905064807275?text=Merhaba" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+        <a class="btn cizgili" href="tel:+905064807275">0506 480 72 75</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="galeri" aria-labelledby="gal-b" style="padding-top:0">
+    <h2 id="gal-b">Galeri</h2>
+    <p class="sizden">Temsili fotoğraflar. Instagram'daki ya da telefonunuzdaki fotoğraflarınızı koyacağız.</p>
+    <div class="galeri">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1761828122856-8703baac8e86?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1000" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1573827196605-0a95831e07f9?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1586985289906-406988974504?auto=format&amp;fit=crop&amp;q=70&amp;w=900&amp;h=450" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&amp;fit=crop&amp;q=70&amp;w=900&amp;h=450" alt="">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1610670444950-0b29430891b4?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500" alt="">
+    </div>
+  </section>
+
+  <section class="blok ucluk" id="iletisim">
     <div>
       <h2>Misafirlerimiz ne diyor</h2>
       <div class="puan">4,4</div>
@@ -247,7 +336,7 @@ footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
     </div>
   </section>
 
-  <footer>Bu sayfa Deniz Pastanesi için hazırlanmış bir örnektir. Fotoğraf ve fiyatlarınızı ekleyip yayına alıyoruz.</footer>
+  <footer>Bu sayfa Deniz Pastanesi için hazırlanmış bir örnektir. Fotoğraflar temsilidir (Unsplash); kendi fotoğraf ve fiyatlarınızı ekleyip yayına alıyoruz.</footer>
 </div>
 
 <nav class="cubuk" aria-label="Hızlı işlemler">
@@ -397,12 +486,6 @@ footer{padding:30px 0 60px;color:var(--krem-2);font-size:14px;text-align:center}
     g.innerHTML = `<rect x="${r(CX - w / 2)}" y="${r(cy - 12)}" width="${r(w)}" height="24" rx="12" fill="#FFFAF0"/>` +
       `<text x="${CX}" y="${r(cy + fs * 0.35)}" text-anchor="middle" fill="#2A1A12" style="font-size:${r(fs)}px">${guvenli}</text>`;
   }
-
-  // Vitrindeki küçük çizimler
-  document.querySelectorAll("[data-mini]").forEach((svg) => {
-    if (svg.dataset.mini === "tasarim") { ciz(svg, DUZEN["25 ve üstü"], 1); boya(svg, "frambuazlı", "#E3B864"); }
-    else { ciz(svg, [[190, 84]], 3); boya(svg, "meyveli", "#E3B864"); plaket(svg, "İyi ki doğdun"); }
-  });
 
   // Atölyedeki canlı pasta
   const svg = document.querySelector("[data-pasta]"), form = document.querySelector("[data-siparis]");
